@@ -54,11 +54,11 @@ This isn't such a bad deal - it's the 'minimum hassle' option for sure. But for 
 
 So I've got a [USBAsp](https://www.fischl.de/usbasp/), which is not a computer based device for [killing Egyptian queens](https://en.wikipedia.org/wiki/Death_of_Cleopatra), but a small device that understands the Atmel flash programming protocol and supports the ICSP ( In Circuit Serial Programming ) hardware interface. You plug it in to the UNO 6 pin ICSP header on one side, and your development machine on the other.
 
-![](usbasp.jpeg)
+![usbasp](https://user-images.githubusercontent.com/35014634/105511532-e4b13c80-5cc7-11eb-9e92-45664fa53ff4.jpeg)
 
 Note that there are *two* ICSP headers on the UNO board, because there are actually two processors, one of which is used for implementing the UNO USB interface. Don't blow that one away. 
 
-![](ICSP3.png)
+![ICSP3](https://user-images.githubusercontent.com/35014634/105511544-e844c380-5cc7-11eb-9a67-735aeb2a371a.png)
 
 You do need to plug the USPAsp cable in the right way round. You'll probably be using a 10-pin to 6-pin adapter to make the connection unless you've somehow rolled your own USBAsp ( people do... ). The header on the UNO is not keyed, but the cable between the USBAsp and the adapter is. You need to have the red wire on the ribbon cable on the side away from the processor.  This maps the MISO pin on the USBAsp to the MISO pin on the header, and all is good. If you're doing it with jumper wires, you're being very careful, right ? 
 
@@ -205,6 +205,6 @@ Yay !
 
 Or in a window :
 
-![](Screenshot_2021-01-21_22-19-05.png)
+![Screenshot_2021-01-21_22-19-05](https://user-images.githubusercontent.com/35014634/105511730-2346f700-5cc8-11eb-8777-9b1a0addf591.png)
 
 Personally I think I prefer the ff-shell.py version. I also think I'd like integration with VSCode and PlatformIO, but maybe that's another story. 
