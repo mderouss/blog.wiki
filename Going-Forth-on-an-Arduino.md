@@ -46,13 +46,13 @@ The chip on the UNO is socketed, which means that :
 
 I've done a lot of this in the past, and if I wanted to make a zillion copies of AmForth, and if I currently had a suitable flash programmer, then I could do this. But it doesn't make much sense for me - I don't need loads of devices, and an entire UNO clone costs just a few pounds more than the raw Atmel chip, so I'm not going to save money buying or making a ZIF socket flash programmer and programming a handful of devices.
 
-2. You can buy a preprogrammed FlashForth chip from the FlashForth author (see https://flashforth.com/atmega.html). 
+2. You can buy a preprogrammed FlashForth chip from the FlashForth author for 12 euro (see https://flashforth.com/atmega.html). 
 
 This isn't such a bad deal - it's the 'minimum hassle' option for sure. But for less than one preprogrammed AT328p, I can get a USBAsp...
 
 ### USBAsp connection ( physical )
 
-So I've got a [USBAsp](https://www.fischl.de/usbasp/), which is not a computer based device for [killing Egyptian queens](https://en.wikipedia.org/wiki/Death_of_Cleopatra), but a small device that understands the Atmel flash programming protocol and supports the ICSP ( In Circuit Serial Programming ) hardware interface. You plug it in to the UNO 6 pin ICSP header on one side, and your development machine on the other.
+So I've got a [USBAsp](https://www.fischl.de/usbasp/), which is not a computer based device for [killing Egyptian queens](https://en.wikipedia.org/wiki/Death_of_Cleopatra), but a small device that understands the Atmel flash programming protocol and supports the ICSP ( In Circuit Serial Programming ) hardware interface. You plug it in to the UNO 6 pin ICSP header on one side, and your development machine on the other. Cost from eBay - £5.58. 
 
 ![usbasp](https://user-images.githubusercontent.com/35014634/105511532-e4b13c80-5cc7-11eb-9e92-45664fa53ff4.jpeg)
 
