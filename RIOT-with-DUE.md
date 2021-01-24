@@ -171,13 +171,13 @@ Firstly, it's important to understand the bootloader situation. Normally, for AV
 
 Because the bootloader is in flash, you can, if you so wish, replace it with something else ( or fix it, if it gets corrupted ). RIOT supplies a bootloader, which you could use if you felt like it on an AVR device. It's not necessary to do so, but you could. The tool used for all this stuff, at least on Linux, is avrdude.
 
-The DUE is not an AVR device, it's an ARM SOC, namely an SAM3X8E. This has a bootloader burned into ROM which uses the SAM-BA protocol [[ link to bootloader description ]]. You can't change it, and avrdude won't talk to it. The ARM and Arduino folk have done all sorts of smart shit to make sure that you can access a  communication channel that will deliver data to the bootloader via numerous routes, but the question is, what software can actually talk to it ? 
+The DUE is not an AVR device, it's an ARM based SOC, namely an SAM3X8E. This has a bootloader burned into ROM, which is also referred to as the 'SAM boot Assistant' or SAM-BA. Information about the inner workings of this piece of software appears to be highly fragmented - there's no single reference, probably because the details vary from device to device. You can't change it, and avrdude won't talk to it. The ARM and Arduino folk have done all sorts of smart shit to make sure that you can access a  communication channel that will deliver data to the bootloader via numerous routes, but the question is, what software can actually talk to it ? 
 
 ### Flash dancing
 
-A lot of material on line will point you in the direction of SAM-BA tools from vendors such as Microchip and Atmel. All of these appear to be useless if you are using Linux. Atmel appears to offer a tool on Github that you can build, but you can't because it depends on a commercial library ( J-Link ) that isn't supplied. Microchip offer Linux tools, but  don't list the Atmel device as a supported option. 
+A lot of material on line will point you in the direction of SAM-BA tools from Microchip and Atmel ( now owned by Microchip ). All of these appear to be useless if you are using Linux. Atmel appears to offer a tool on Github that you can build, but you can't because it depends on a commercial library ( J-Link ) that isn't supplied. Microchip offer Linux tools. After you've tried to install the latest version and sorted out the missing python dependencies, it becomes apparent that it doesn't support the relevant Atmel device. When you try the older version they offer, it becomes apparent that it's expecting to drive a JTAG programmer. 
 
-However, the Arduino IDE can certainly arrange to program a DUE, and after a certain amount of googling the solution emerges from the mist - there is a tool called [**BOSSA**]( https://github.com/shumatech/BOSSA ) that can do it. Although it doesn't *promise* to do it for the SAM3X8E.
+However, the Arduino IDE can certainly arrange to program a DUE via the USB programming interface, and after a certain amount of googling the solution emerges from the mist - there is a tool called [**BOSSA**]( https://github.com/shumatech/BOSSA ) that can do it. Although it doesn't *promise* to do it for the SAM3X8E.
 
 So downloading and building BOSSA gets you a tool. Well, it does *after* you've worked out which unlisted dependencies you need to install to get the build working - you need the libwxbase and libwxgtk dev packages if you want the GUI version. You also get a command line version called bossac. 
 
@@ -212,7 +212,7 @@ The RIOT make system supports a make target which aims to flash the code you hav
 
 In fact, RIOT will attempt to download and build any necessary tools to enable flashing the target device. In the case of the DUE, it will attempt to download and build bossac. For reasons that aren't entirely clear, RIOT thinks it should use version 1.8 of BOSSA for DUE, not the current 1.9, so it builds that if necessary. 
 
-A full description of all the BOSSA related parts of the RIOT make system would be painful, and is unnecessary. Examination of [[ dist/tools/bossa-1.9/bossa.inc.mk ]] shows some of the logic, and reveals the variables involved to make BOSSA work, the key one being $(PROG\_DEV). You need to set $(PROG\_DEV) in your makefile before the
+A full description of all the BOSSA related parts of the RIOT make system would be painful, and is unnecessary. Examination of dist/tools/bossa-1.9/bossa.inc.mk shows some of the logic, and reveals the variables involved to make BOSSA work, the key one being $(PROG\_DEV). You need to set $(PROG\_DEV) in your makefile before the
 
 ```
 include $(RIOTBASE)/Makefile.include
